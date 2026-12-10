@@ -32,6 +32,7 @@ The list emphasizes trustworthy data, practical tools, and resources that are us
 - [Shortlist](https://shortlist.college/planner) - Free planner for U.S. four-year colleges that sorts a list into Likely, Target and Reach estimates from your grades and test scores and builds a month-by-month application plan; no account, and the list is saved in your browser.
 - [Student Ops](https://github.com/Apollo887/student-ops) - Open-source, AI-assisted college and career planning pipeline for evaluating schools, comparing aid, finding scholarships, and organizing application work. It includes essay-drafting workflows, so applicants should follow each institution's AI policies and remain responsible for their submissions.
 - [The GPA Calculator](https://thegpacalculator.com) - Calculate unweighted and weighted high school GPA and college cumulative GPA on a 4.0 scale; free, with no account required.
+- [Unive AI](https://unive.ai) - AI admissions tutor for US college applicants that reviews the whole application, grades essays, estimates admission chances for each school and finds scholarships; paid plans.
 
 ## Costs and financial aid
 
