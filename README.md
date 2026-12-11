@@ -70,4 +70,4 @@ Suggestions and corrections are welcome. Please read the [contribution guideline
 
 This project builds on Yifei Ding's original [awesome-college-search](https://github.com/dingyifei/awesome-college-search) list and follows conventions demonstrated by [Awesome Awesomeness](https://github.com/bayandin/awesome-awesomeness) and the broader [Awesome](https://github.com/sindresorhus/awesome) community.
 
-Resources were last reviewed on **August 25, 2026**. Inclusion does not imply endorsement, and commercial services may change their free features or pricing.
+Resources were last reviewed on **December 11, 2026**. Inclusion does not imply endorsement, and commercial services may change their free features or pricing.
