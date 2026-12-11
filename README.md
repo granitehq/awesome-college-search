@@ -60,7 +60,7 @@ Never pay to submit a scholarship application or share sensitive financial infor
 - [collegedata.fyi](https://github.com/bolewood/collegedata-fyi) - Open-source Common Data Set archive and API that preserves institution-published documents and joins them with IPEDS and College Scorecard data.
 - [Common Data Set Initiative](https://commondataset.org/) - Definitions and reporting standards behind the institution-published Common Data Set used by many college-search resources.
 - [IPEDS](https://nces.ed.gov/ipeds/use-the-data) - Official U.S. postsecondary institution data with downloadable files and analysis tools.
-- [Shortlist College Data](https://github.com/justingleader/shortlist-college-data) - Free CSVs of early decision and waitlist admit rates from colleges' Common Data Sets, College Scorecard net prices under $10,000 for low-income families, and early-round release dates, each row linked to its source; CC BY 4.0.
+- [Shortlist College Data](https://shortlist.college/data) - Free CSVs of early decision and waitlist admit rates from colleges' Common Data Sets, College Scorecard net prices under $10,000 for low-income families, and early-round release dates, each row linked to its source; CC BY 4.0.
 
 ## Contributing
 
