@@ -44,6 +44,7 @@ The list emphasizes trustworthy data, practical tools, and resources that are us
 
 - [BigFuture Scholarship Search](https://bigfuture.collegeboard.org/pay-for-college/scholarship-search) - Search a large scholarship directory and save opportunities to a College Board account.
 - [BigFuture Scholarships](https://bigfuture.collegeboard.org/pay-for-college/bigfuture-scholarships) - Earn entries for College Board scholarships by completing college-planning steps; eligibility rules and deadlines apply.
+-  [Insurab Scholarship Deadlines Calendar](https://insurab.com/scholarship-deadlines-calendar/) - Free month-by-month calendar of fully funded scholarship deadlines for international students, with open, expected, or closed status and time zones.
 
 Never pay to submit a scholarship application or share sensitive financial information without verifying the sponsor.
 
@@ -58,7 +59,7 @@ Never pay to submit a scholarship application or share sensitive financial infor
 - [College Scorecard Data](https://collegescorecard.ed.gov/data/) - Download federal higher-education data, read its documentation, or access it through an API.
 - [College Scorecard MCP Server](https://github.com/cyanheads/college-scorecard-mcp-server) - Open-source MCP server for searching, comparing, and analyzing College Scorecard data on costs, earnings, programs, and outcomes.
 - [collegedata.fyi](https://github.com/bolewood/collegedata-fyi) - Open-source Common Data Set archive and API that preserves institution-published documents and joins them with IPEDS and College Scorecard data.
-- [Common Data Set Initiative](https://commondataset.org/) - Definitions and reporting standards behind the institution-published Common Data Set used by many college-search resources.
+- [Common Data Set Initiative](https://commondataset.org/) - Definitions and reporting standards behind the institution-published Common Data Set used by many college-search resources
 - [IPEDS](https://nces.ed.gov/ipeds/use-the-data) - Official U.S. postsecondary institution data with downloadable files and analysis tools.
 - [Shortlist College Data](https://shortlist.college/data) - Free CSVs of early decision and waitlist admit rates from colleges' Common Data Sets, College Scorecard net prices under $10,000 for low-income families, and early-round release dates, each row linked to its source; CC BY 4.0.
 
