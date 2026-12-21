@@ -29,13 +29,43 @@ jobs:
           output: ./lychee-report.md
           token: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Check College Navigator and combine results
+        id: scan
+        env:
+          LYCHEE_EXIT: ${{ steps.lychee.outputs.exit_code }}
+        run: |
+          result="$LYCHEE_EXIT"
+          url='https://nces.ed.gov/collegenavigator/'
+          if git grep -Fq "$url" -- ':(icase)*.md'; then
+            page="$(mktemp)"
+            # NCES can take 30 seconds to serve an HTTP 200 overload page.
+            if ! curl --silent --show-error --fail --location --proto '=https' \
+                --user-agent 'Mozilla/5.0 awesome-college-search-link-check' \
+                --max-time 60 --retry 1 --output "$page" "$url"; then
+              echo "::error::College Navigator request failed."
+              echo "* College Navigator request failed ($url)." >> lychee-report.md
+              result=1
+            elif grep -Fqi '<title>NCES.ED.GOV Currently Experiencing High Load</title>' "$page"; then
+              echo "::warning::College Navigator is temporarily overloaded. Try again later."
+              echo "* College Navigator returned the NCES high-load notice ($url)." >> lychee-report.md
+              if [[ "$GITHUB_EVENT_NAME" != push ]]; then
+                result=1
+              fi
+            elif ! grep -Fqi 'College Navigator' "$page"; then
+              echo "::error::Unexpected College Navigator page."
+              echo "* College Navigator returned an unexpected page ($url)." >> lychee-report.md
+              result=1
+            fi
+          fi
+          echo "exit_code=$result" >> "$GITHUB_OUTPUT"
+
       - name: Fail push checks
-        if: github.event_name == 'push' && steps.lychee.outputs.exit_code != '0'
+        if: github.event_name == 'push' && steps.scan.outputs.exit_code != '0'
         run: exit 1
 
       - name: Open or update the maintenance issue
         if: >-
-          steps.lychee.outputs.exit_code != '0' &&
+          steps.scan.outputs.exit_code != '0' &&
           (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
         env:
           GH_TOKEN: ${{ github.token }}
@@ -54,7 +84,7 @@ jobs:
 
       - name: Close a resolved maintenance issue
         if: >-
-          steps.lychee.outputs.exit_code == '0' &&
+          steps.scan.outputs.exit_code == '0' &&
           (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
         env:
           GH_TOKEN: ${{ github.token }}
