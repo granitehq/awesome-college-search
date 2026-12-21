@@ -2,70 +2,46 @@ name: Links
 
 on:
   pull_request:
-  push:
-    branches:
-      - main
-  schedule:
-    - cron: "17 14 1 * *"
-  workflow_dispatch:
 
 permissions:
   contents: read
-  issues: write
 
 jobs:
   links:
     name: Links
     runs-on: ubuntu-latest
     steps:
-      - name: Check out repository
+      - name: Check out the proposed merge and its parents
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
 
-      - name: Check links
-        id: lychee
+      - name: Check local files and anchors
         uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
         with:
-          args: --config .lychee.toml "./**/*.md"
-          fail: false
-          format: markdown
-          output: ./lychee-report.md
-          token: ${{ secrets.GITHUB_TOKEN }}
+          args: --offline --include-fragments --glob-ignore-case "./**/*.md"
+          output: ${{ runner.temp }}/local-links.md
+          token: ''
 
-      - name: Fail pull request or push checks
-        if: >-
-          steps.lychee.outputs.exit_code != '0' &&
-          (github.event_name == 'pull_request' || github.event_name == 'push')
-        run: exit 1
+      - name: Test link selection
+        run: node --test scripts/new-links.test.mjs
 
-      - name: Open or update the maintenance issue
-        if: >-
-          steps.lychee.outputs.exit_code != '0' &&
-          (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+      - name: Check new external destinations against the PR base
+        shell: bash
         env:
-          GH_TOKEN: ${{ github.token }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
-          title="Automated link check needs attention"
-          issue_number="$(gh issue list --state open --label automated --search "${title} in:title" --json number --jq '.[0].number // empty')"
-
-          if [[ -n "${issue_number}" ]]; then
-            gh issue comment "${issue_number}" --body-file ./lychee-report.md
-          else
-            gh issue create \
-              --title "${title}" \
-              --label "automated,broken-link,needs-review" \
-              --body-file ./lychee-report.md
+          base="$(mktemp -d)"
+          git archive "$BASE_SHA" -- ':(icase)*.md' | tar -x -C "$base"
+          links="$RUNNER_TEMP/new-links.md"
+          node scripts/new-links.mjs "$base" > "$links"
+          if [[ ! -s "$links" ]]; then
+            echo "No new external destinations."
+            exit 0
           fi
 
-      - name: Close a resolved maintenance issue
-        if: >-
-          steps.lychee.outputs.exit_code == '0' &&
-          (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          title="Automated link check needs attention"
-          issue_number="$(gh issue list --state open --label automated --search "${title} in:title" --json number --jq '.[0].number // empty')"
-
-          if [[ -n "${issue_number}" ]]; then
-            gh issue close "${issue_number}" --comment "The latest automated check found no broken links."
-          fi
+          # New links must pass without full-scan exclusions or accepted 429s.
+          lychee --verbose --no-progress --exclude-all-private --accept '200..=299' \
+            --max-retries 2 --timeout 20 --user-agent 'Mozilla/5.0 awesome-college-search-link-check' \
+            "$links"
