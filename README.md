@@ -16,6 +16,7 @@ The list emphasizes trustworthy data, practical tools, and resources that are us
 
 ## College discovery and comparison
 
+- [Ashore College SAT Ranges](https://tryashore.com/colleges) - Look up middle 50% SAT scores, admit rates, and test-blind policies for U.S. colleges, taken from each college's Common Data Set and IPEDS. Free to browse without an account. Ashore sells paid SAT prep. Its separate admissions-chances tool requires an email for personalized results, retains submitted SAT scores, GPA, and college lists, and uses the email for follow-up marketing.
 - [BigFuture College Search](https://bigfuture.collegeboard.org/college-search) - Search and compare colleges using filters for academics, location, campus life, affordability, and admissions.
 - [College Navigator](https://nces.ed.gov/collegenavigator/) - Explore institutions with official data from the U.S. Department of Education's National Center for Education Statistics.
 - [College Scorecard](https://collegescorecard.ed.gov/) - Compare U.S. colleges using federal data on cost, completion, debt, earnings, fields of study, and admissions.
