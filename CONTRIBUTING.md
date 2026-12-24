@@ -46,7 +46,7 @@ Corrections, replacements for dead links, and clearer limitations are welcome. I
 
 ## Pull request checks
 
-- **Quality** checks Markdown conventions and duplicate README links. Run `npm ci` and `npm test` locally with Node.js 24.
+- **Quality** checks Markdown conventions and duplicate README links. Run `npm ci` and `npm run test:fast` locally with the Node.js version in `.node-version`. `npm run test:all` adds the link-selection tests and needs [lychee](https://lychee.cli.rs/) installed.
 - **Links** checks local files and anchors across the list. It requests only external destinations added or changed since the PR base. Use public HTTPS links without credentials or tracking parameters. If a new page times out or rate-limits the checker, verify it in a browser and ask a maintainer to retry.
 
 Full scans run on pushes to main, monthly and on demand under **Link maintenance**. Maintainers still review relevance, accuracy, costs and privacy before approving a contribution.
