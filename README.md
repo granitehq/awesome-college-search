@@ -45,6 +45,7 @@ The list emphasizes trustworthy data, practical tools, and resources that are us
 - [BigFuture Scholarship Search](https://bigfuture.collegeboard.org/pay-for-college/scholarship-search) - Search a large scholarship directory and save opportunities to a College Board account.
 - [BigFuture Scholarships](https://bigfuture.collegeboard.org/pay-for-college/bigfuture-scholarships) - Earn entries for College Board scholarships by completing college-planning steps; eligibility rules and deadlines apply.
 - [Insurab Scholarship Deadlines Calendar](https://insurab.com/scholarship-deadlines-calendar/) - Free month-by-month calendar of fully funded scholarship deadlines for international students, with open, expected, or closed status and time zones.
+- [Scholarship Luach](https://chumzygood.github.io/jewish-scholarships/) - Free directory of scholarships open to Jewish students from U.S. federations, foundations, and community funds, sorted by upcoming deadline, with official application links and downloadable .ics deadline calendars; eligibility varies by award.
 
 Never pay to submit a scholarship application or share sensitive financial information without verifying the sponsor.
 
