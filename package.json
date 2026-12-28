@@ -6,7 +6,10 @@
   "scripts": {
     "check:duplicates": "node scripts/check-duplicates.mjs",
     "lint": "awesome-lint",
-    "test": "npm run lint && npm run check:duplicates"
+    "test": "npm run lint && npm run check:duplicates",
+    "test:fast": "npm test",
+    "test:links": "node --test scripts/new-links.test.mjs",
+    "test:all": "npm run test:fast && npm run test:links"
   },
   "devDependencies": {
     "awesome-lint": "2.3.0"
